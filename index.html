@@ -14,11 +14,11 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1830415851737938');
+fbq('init', '2250637515869159');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1830415851737938&ev=PageView&noscript=1"
+src="https://www.facebook.com/tr?id=2250637515869159&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 <style>
@@ -338,45 +338,12 @@ src="https://www.facebook.com/tr?id=1830415851737938&ev=PageView&noscript=1"
     return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
-  // ======= API de Conversões (server-side) =======
-  function getCookie(name){
-    const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
-    return match ? match[2] : undefined;
-  }
-  function generateEventId(){
-    return 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
-  }
-  function getFbclidFromUrl(){
-    return new URLSearchParams(window.location.search).get('fbclid') || undefined;
-  }
-  async function sendServerEvent(eventId){
-    try{
-      await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        keepalive: true,
-        body: JSON.stringify({
-          eventId,
-          fbp: getCookie('_fbp'),
-          fbc: getCookie('_fbc'),
-          fbclid: getFbclidFromUrl()
-        })
-      });
-    }catch(err){
-      console.error('Falha ao enviar evento server-side:', err);
-    }
-  }
-  // ===============================================
-
   function sendToWhatsApp(){
     const btn = document.getElementById('btnSend');
     btn.disabled = true;
-
-    const eventId = generateEventId();
     if(typeof fbq === 'function'){
-      fbq('track', 'Lead', {}, { eventID: eventId });
+      fbq('track', 'Lead');
     }
-    sendServerEvent(eventId);
 
     let msg = `Olá! Tenho interesse no veículo do anúncio: ${answers.veiculo}\nForma de pagamento: ${answers.pagamento}`;
     if(answers.restricao) msg += `\nRestrição no nome: ${answers.restricao}`;
