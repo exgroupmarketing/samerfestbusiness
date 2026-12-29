@@ -341,9 +341,6 @@ src="https://www.facebook.com/tr?id=2250637515869159&ev=PageView&noscript=1"
   function sendToWhatsApp(){
     const btn = document.getElementById('btnSend');
     btn.disabled = true;
-    if(typeof fbq === 'function'){
-      fbq('track', 'Lead');
-    }
 
     let msg = `Olá! Tenho interesse no veículo do anúncio: ${answers.veiculo}\nForma de pagamento: ${answers.pagamento}`;
     if(answers.restricao) msg += `\nRestrição no nome: ${answers.restricao}`;
